@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Memoir Maps</string>
+    <string name="tagline">Your story, mapped.</string>
+    <string name="nav_editor">Create Poster</string>
+    <string name="nav_popular">Popular Places</string>
+    <string name="nav_mockup">Wall Visualizer</string>
+    
+    <!-- Hero & Home -->
+    <string name="hero_title">Your story, mapped.</string>
+    <string name="hero_sub">Turn the places and moments you cherish into custom museum-quality wall art. Made in Nepal.</string>
+    <string name="btn_design_street">Design StreetMap</string>
+    <string name="btn_design_star">Design StarMap</string>
+    <string name="btn_design_trek">Himalayan Trek Route</string>
+    
+    <!-- Editor -->
+    <string name="lbl_style">Map Style</string>
+    <string name="lbl_mask">Shape Mask</string>
+    <string name="lbl_headline">Headline</string>
+    <string name="lbl_subtitle">Subtitle</string>
+    <string name="lbl_calendar_date">Date &amp; Calendar</string>
+    <string name="lbl_coordinates">Coordinates</string>
+    <string name="lbl_size_frame">Size &amp; Frame</string>
+    <string name="btn_preview_wall">Preview on Wall</string>
+    <string name="btn_add_to_cart">Add to Cart</string>
+    
+    <!-- Checkout -->
+    <string name="checkout_title">Checkout (Nepal)</string>
+    <string name="delivery_address">Delivery Address</string>
+    <string name="payment_method">Payment Method</string>
+    <string name="btn_confirm_order">Confirm &amp; Place Order</string>
+</resources>

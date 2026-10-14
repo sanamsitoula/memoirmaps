@@ -1,0 +1,201 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MemoirMapsPosterConfig",
+  "description": "Deterministic configuration schema for Memoir Maps print and preview posters",
+  "type": "object",
+  "required": [
+    "version",
+    "product_type",
+    "style_id",
+    "size_id",
+    "texts",
+    "locale"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "enum": [
+        "1.0.0"
+      ]
+    },
+    "product_type": {
+      "type": "string",
+      "enum": [
+        "street_map",
+        "star_map",
+        "trek_map",
+        "birth_poster"
+      ]
+    },
+    "style_id": {
+      "type": "string",
+      "enum": [
+        "minimal_light",
+        "midnight",
+        "sepia",
+        "himalayan",
+        "terracotta",
+        "forest",
+        "mono_ink",
+        "pastel",
+        "blueprint",
+        "gold_on_black"
+      ]
+    },
+    "size_id": {
+      "type": "string",
+      "enum": [
+        "a4",
+        "a3",
+        "a2",
+        "30x40",
+        "40x50",
+        "50x70"
+      ]
+    },
+    "frame_id": {
+      "type": "string",
+      "enum": [
+        "none",
+        "oak_wood",
+        "matte_black",
+        "pure_white"
+      ]
+    },
+    "orientation": {
+      "type": "string",
+      "enum": [
+        "portrait",
+        "landscape"
+      ],
+      "default": "portrait"
+    },
+    "shape_mask": {
+      "type": "string",
+      "enum": [
+        "rectangle",
+        "circle",
+        "heart",
+        "mountain"
+      ],
+      "default": "rectangle"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "zoom": {
+          "type": "number"
+        },
+        "bearing": {
+          "type": "number",
+          "default": 0
+        }
+      },
+      "required": [
+        "lat",
+        "lng"
+      ]
+    },
+    "sky_date": {
+      "type": "object",
+      "properties": {
+        "ad_iso": {
+          "type": "string"
+        },
+        "bs_year": {
+          "type": "integer"
+        },
+        "bs_month": {
+          "type": "integer"
+        },
+        "bs_day": {
+          "type": "integer"
+        },
+        "calendar_display": {
+          "type": "string",
+          "enum": [
+            "AD",
+            "BS",
+            "BOTH"
+          ]
+        }
+      }
+    },
+    "texts": {
+      "type": "object",
+      "properties": {
+        "headline": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "date_line": {
+          "type": "string"
+        },
+        "coordinates": {
+          "type": "string"
+        },
+        "custom_note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "headline"
+      ]
+    },
+    "colors": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "roads": {
+          "type": "string"
+        },
+        "water": {
+          "type": "string"
+        },
+        "parks": {
+          "type": "string"
+        },
+        "accent": {
+          "type": "string"
+        }
+      }
+    },
+    "locale": {
+      "type": "string",
+      "enum": [
+        "en",
+        "ne"
+      ],
+      "default": "ne"
+    },
+    "show_marker": {
+      "type": "boolean",
+      "default": true
+    },
+    "marker_type": {
+      "type": "string",
+      "enum": [
+        "pin",
+        "heart",
+        "none"
+      ],
+      "default": "heart"
+    }
+  }
+}

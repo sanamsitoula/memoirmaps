@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Apple Cupertino Design Concept on Material 3 -->
+    <style name="Theme.MemoirMaps.Cupertino" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/color_ink</item>
+        <item name="colorSecondary">@color/color_clay</item>
+        <item name="android:windowBackground">@color/color_paper</item>
+        <item name="android:statusBarColor">@color/color_paper</item>
+        <item name="android:navigationBarColor">@color/color_paper</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

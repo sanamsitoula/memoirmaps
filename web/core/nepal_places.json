@@ -1,0 +1,207 @@
+[
+  {
+    "id": "kathmandu",
+    "name_en": "Kathmandu",
+    "name_ne": "काठमाडौँ",
+    "subtitle_en": "The Valley of Temples",
+    "subtitle_ne": "मन्दिरहरूको उपत्यका",
+    "lat": 27.7172,
+    "lng": 85.324,
+    "zoom": 13,
+    "category": "city",
+    "landmarks": [
+      "Boudhanath",
+      "Pashupatinath",
+      "Swayambhunath",
+      "Thamel",
+      "Basantapur Durbar"
+    ]
+  },
+  {
+    "id": "lalitpur",
+    "name_en": "Lalitpur (Patan)",
+    "name_ne": "ललितपुर (पाटन)",
+    "subtitle_en": "City of Fine Arts",
+    "subtitle_ne": "ललित कलाको सहर",
+    "lat": 27.671,
+    "lng": 85.3216,
+    "zoom": 14,
+    "category": "city",
+    "landmarks": [
+      "Patan Durbar Square",
+      "Golden Temple",
+      "Krishna Mandir",
+      "Pulchowk"
+    ]
+  },
+  {
+    "id": "bhaktapur",
+    "name_en": "Bhaktapur",
+    "name_ne": "भक्तपुर",
+    "subtitle_en": "City of Devotees",
+    "subtitle_ne": "भक्तहरूको सहर",
+    "lat": 27.671,
+    "lng": 85.4298,
+    "zoom": 14,
+    "category": "city",
+    "landmarks": [
+      "Nyatapola Temple",
+      "55 Window Palace",
+      "Dattatreya",
+      "Pottery Square"
+    ]
+  },
+  {
+    "id": "pokhara",
+    "name_en": "Pokhara",
+    "name_ne": "पोखरा",
+    "subtitle_en": "Lakeside Under the Annapurnas",
+    "subtitle_ne": "अन्नपूर्णको काखमा फेवाताल",
+    "lat": 28.2096,
+    "lng": 83.9856,
+    "zoom": 13,
+    "category": "city",
+    "landmarks": [
+      "Phewa Lake",
+      "Lakeside",
+      "World Peace Pagoda",
+      "Sarangkot",
+      "Davis Fall"
+    ]
+  },
+  {
+    "id": "everest_ebc",
+    "name_en": "Everest Base Camp",
+    "name_ne": "सगरमाथा आधार शिविर",
+    "subtitle_en": "Khumbu Glacier, 5,364m",
+    "subtitle_ne": "खुम्बु हिमनदी, ५,३६४ मि.",
+    "lat": 28.0072,
+    "lng": 86.8594,
+    "zoom": 11,
+    "category": "trek",
+    "landmarks": [
+      "Khumbu Icefall",
+      "Gorak Shep",
+      "Kala Patthar",
+      "Namche Bazaar"
+    ]
+  },
+  {
+    "id": "annapurna_abc",
+    "name_en": "Annapurna Sanctuary",
+    "name_ne": "अन्नपूर्ण आधार शिविर",
+    "subtitle_en": "Glacial Amphitheater, 4,130m",
+    "subtitle_ne": "अन्नपूर्ण हिमशृंखला, ४,१३० मि.",
+    "lat": 28.5306,
+    "lng": 83.878,
+    "zoom": 11,
+    "category": "trek",
+    "landmarks": [
+      "Machapuchare Base Camp",
+      "Deurali",
+      "Chhomrong",
+      "Pothana"
+    ]
+  },
+  {
+    "id": "lumbini",
+    "name_en": "Lumbini",
+    "name_ne": "लुम्बिनी",
+    "subtitle_en": "Birthplace of Lord Buddha",
+    "subtitle_ne": "भगवान् बुद्धको जन्मस्थल",
+    "lat": 27.4839,
+    "lng": 83.276,
+    "zoom": 14,
+    "category": "heritage",
+    "landmarks": [
+      "Mayadevi Temple",
+      "Ashoka Pillar",
+      "Monastic Zone",
+      "Peace Flame"
+    ]
+  },
+  {
+    "id": "janakpur",
+    "name_en": "Janakpurdham",
+    "name_ne": "जनकपुरधाम",
+    "subtitle_en": "City of Mithila Culture",
+    "subtitle_ne": "मिथिला संस्कृतिको केन्द्र",
+    "lat": 26.7271,
+    "lng": 85.9406,
+    "zoom": 14,
+    "category": "heritage",
+    "landmarks": [
+      "Janaki Mandir",
+      "Ganga Sagar",
+      "Dhanush Sagar",
+      "Ram Mandir"
+    ]
+  },
+  {
+    "id": "chitwan",
+    "name_en": "Sauraha, Chitwan",
+    "name_ne": "सौराहा, चितवन",
+    "subtitle_en": "Heart of the Wilderness",
+    "subtitle_ne": "राप्ती नदीको किनार र वन्यजन्तु",
+    "lat": 27.5816,
+    "lng": 84.4983,
+    "zoom": 13,
+    "category": "nature",
+    "landmarks": [
+      "Rapti River",
+      "Elephant Breeding Center",
+      "Chitwan National Park"
+    ]
+  },
+  {
+    "id": "dharan",
+    "name_en": "Dharan",
+    "name_ne": "धरान",
+    "subtitle_en": "Eastern Foothill Jewel",
+    "subtitle_ne": "पूर्वी पहाडको फेदी",
+    "lat": 26.8124,
+    "lng": 87.2834,
+    "zoom": 13,
+    "category": "city",
+    "landmarks": [
+      "Bhanuchowk",
+      "Budha Subba",
+      "Dantakali",
+      "Bhedetar View"
+    ]
+  },
+  {
+    "id": "butwal",
+    "name_en": "Butwal",
+    "name_ne": "बुटवल",
+    "subtitle_en": "Gateway to Western Hills",
+    "subtitle_ne": "तिनाउ नदी र जितगढी किल्ला",
+    "lat": 27.7006,
+    "lng": 83.4659,
+    "zoom": 13,
+    "category": "city",
+    "landmarks": [
+      "Jitgadhi Fort",
+      "Tinau River",
+      "Manimukunda Park",
+      "Hill Park"
+    ]
+  },
+  {
+    "id": "langtang",
+    "name_en": "Kyanjin Gompa, Langtang",
+    "name_ne": "क्यान्जिन गोम्पा, लाङटाङ",
+    "subtitle_en": "The Valley of Glaciers, 3,870m",
+    "subtitle_ne": "लाङटाङ उपत्यका, ३,८७० मि.",
+    "lat": 28.212,
+    "lng": 85.568,
+    "zoom": 12,
+    "category": "trek",
+    "landmarks": [
+      "Kyanjin Ri",
+      "Langtang Lirung",
+      "Cheese Factory",
+      "Lama Hotel"
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">मेमोआर म्यापस</string>
+    <string name="tagline">तपाईंको कथा, नक्सामा।</string>
+    <string name="nav_editor">पोस्टर बनाउनुहोस्</string>
+    <string name="nav_popular">लोकप्रिय स्थानहरू</string>
+    <string name="nav_mockup">भित्ते दृश्य</string>
+    
+    <!-- Hero & Home -->
+    <string name="hero_title">तपाईंको कथा, नक्सामा।</string>
+    <string name="hero_sub">तपाईंको जीवनका अमूल्य पल र ठाउँहरूलाई सुन्दर वाल-पोस्टरमा सजाउनुहोस्। नेपालमै बनेको।</string>
+    <string name="btn_design_street">सडक नक्सा बनाउनुहोस्</string>
+    <string name="btn_design_star">तारापुञ्ज (StarMap)</string>
+    <string name="btn_design_trek">हिमाल पदमार्ग नक्सा</string>
+    
+    <!-- Editor -->
+    <string name="lbl_style">शैली र रङ</string>
+    <string name="lbl_mask">फ्रेम आकार</string>
+    <string name="lbl_headline">शीर्षक</string>
+    <string name="lbl_subtitle">उपशीर्षक</string>
+    <string name="lbl_calendar_date">मिति (बिक्रम संवत् / AD)</string>
+    <string name="lbl_coordinates">अक्षांश र देशान्तर</string>
+    <string name="lbl_size_frame">साइज र फ्रेम</string>
+    <string name="btn_preview_wall">भित्तामा हेर्नुहोस्</string>
+    <string name="btn_add_to_cart">अर्डर थप्नुहोस्</string>
+    
+    <!-- Checkout -->
+    <string name="checkout_title">अर्डर र भुक्तानी</string>
+    <string name="delivery_address">डेलिभरी ठेगाना</string>
+    <string name="payment_method">भुक्तानी माध्यम</string>
+    <string name="btn_confirm_order">अर्डर निश्चित गर्नुहोस्</string>
+</resources>

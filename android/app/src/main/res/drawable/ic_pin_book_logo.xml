@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Map Pin Shape in Ink Indigo -->
+    <path
+        android:fillColor="#1F2A44"
+        android:pathData="M24,4C14.6,4 7,11.6 7,21C7,33 24,44 24,44C24,44 41,33 41,21C41,11.6 33.4,4 24,4Z" />
+    <!-- Open Book Interior in Paper Cream -->
+    <path
+        android:strokeColor="#F7F2E9"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M24,16V26M24,26C21.8,24.3 18.6,23.9 15.5,24.3V16.3C18.6,16 21.8,16.3 24,18M24,26C26.2,24.3 29.4,23.9 32.5,24.3V16.3C29.4,16 26.2,16.3 24,18" />
+</vector>

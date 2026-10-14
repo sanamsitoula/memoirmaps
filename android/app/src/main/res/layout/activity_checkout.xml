@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_paper"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/checkout_title"
+            android:textColor="@color/color_ink"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/delivery_address"
+            android:textColor="@color/color_ink"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/editCustomerName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="Full Name (नाम)"
+            android:background="@color/color_white"
+            android:padding="12dp" />
+
+        <EditText
+            android:id="@+id/editCustomerPhone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="Mobile Phone (मोबाइल नम्बर)"
+            android:inputType="phone"
+            android:background="@color/color_white"
+            android:padding="12dp" />
+
+        <EditText
+            android:id="@+id/editCity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="City / Municipality (काठमाडौँ / पोखरा)"
+            android:background="@color/color_white"
+            android:padding="12dp" />
+
+        <EditText
+            android:id="@+id/editTole"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="Ward, Tole, Landmark (वडा नं., टोल, चोक)"
+            android:background="@color/color_white"
+            android:padding="12dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/payment_method"
+            android:textColor="@color/color_ink"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rgPayment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+
+            <RadioButton
+                android:id="@+id/rbEsewa"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="eSewa Mobile Wallet"
+                android:textColor="@color/color_ink"
+                android:checked="true" />
+
+            <RadioButton
+                android:id="@+id/rbKhalti"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Khalti Digital Wallet"
+                android:textColor="@color/color_ink" />
+
+            <RadioButton
+                android:id="@+id/rbFonepay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Fonepay QR"
+                android:textColor="@color/color_ink" />
+
+            <RadioButton
+                android:id="@+id/rbCod"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cash on Delivery (COD)"
+                android:textColor="@color/color_ink" />
+        </RadioGroup>
+
+        <!-- Summary -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="#EFE8DA"
+            android:padding="16dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Subtotal:" />
+                <TextView android:id="@+id/tvSubtotal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NPR 3,200" android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Delivery:" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NPR 150" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Total (VAT Incl.):" android:textStyle="bold" android:textSize="16sp" />
+                <TextView android:id="@+id/tvTotal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NPR 3,350" android:textStyle="bold" android:textSize="18sp" android:textColor="@color/color_ink" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnPlaceOrder"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="@color/color_ink"
+            android:text="@string/btn_confirm_order"
+            android:textColor="@color/color_paper"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>

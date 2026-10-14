@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Memoir Maps 60-30-10 Color Tokens -->
+    <color name="color_paper">#F7F2E9</color>
+    <color name="color_white">#FFFFFF</color>
+    <color name="color_ink">#1F2A44</color>
+    <color name="color_mist">#DCE6EC</color>
+    <color name="color_clay">#B5482F</color>
+    <color name="color_pine">#3E6B5A</color>
+    <color name="color_gold">#D9A441</color>
+    <color name="color_charcoal">#2B2B2B</color>
+    <color name="color_border">#E5DFD4</color>
+    <color name="color_subtext">#64748B</color>
+
+    <!-- Payment Brand Colors -->
+    <color name="color_esewa">#60BB46</color>
+    <color name="color_khalti">#5C2D91</color>
+    <color name="color_fonepay">#E11B22</color>
+</resources>

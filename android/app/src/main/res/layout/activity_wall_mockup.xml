@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#DFD5C6">
+
+    <!-- Living Room Frame Viewport -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="32dp">
+
+        <com.memoirmaps.app.engine.PosterCanvasView
+            android:id="@+id/mockupPosterCanvas"
+            android:layout_width="260dp"
+            android:layout_height="360dp"
+            android:layout_gravity="center"
+            android:elevation="16dp" />
+    </FrameLayout>
+
+    <!-- Frame Material Selection Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/color_white"
+        android:padding="20dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Select Frame Material"
+            android:textColor="@color/color_ink"
+            android:textStyle="bold"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnFrameOak"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="🪵 Oak Wood"
+                android:backgroundTint="#9D7446"
+                android:textColor="@color/color_white"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnFrameBlack"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="⬛ Matte Black"
+                android:backgroundTint="#111"
+                android:textColor="@color/color_white"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnFrameWhite"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="⬜ Pure White"
+                android:backgroundTint="#FAF8F5"
+                android:textColor="@color/color_ink" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

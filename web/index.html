@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memoir Maps — Your story, mapped. | तपाईंको कथा, नक्सामा।</title>
+    <meta name="description" content="Personalised map and star-map wall art made in Nepal. Turn the places and moments you cherish into custom museum-quality prints. Delivery across Nepal & worldwide.">
+    
+    <!-- OpenGraph & Twitter -->
+    <meta property="og:title" content="Memoir Maps — Custom Map & Star-Map Posters">
+    <meta property="og:description" content="Turn your special places into personalized wall art. Designed online in minutes, printed locally in Nepal.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://memoirmaps.com/assets/og-cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="memoir-theme">
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand-lockup">
+                <svg class="brand-logo" width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17 2C10.3726 2 5 7.37258 5 14C5 22.5 17 32 17 32C17 32 29 22.5 29 14C29 7.37258 23.6274 2 17 2Z" fill="#1F2A44"/>
+                    <!-- Open Book negative space inside pin -->
+                    <path d="M17 11V18M17 18C15.5 16.8 13.2 16.5 11 16.8V11.2C13.2 11 15.5 11.2 17 12.5M17 18C18.5 16.8 20.8 16.5 23 16.8V11.2C20.8 11 18.5 11.2 17 12.5M17 12.5V11" stroke="#F7F2E9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="brand-text">
+                    <span class="brand-name">Memoir <span class="brand-accent">Maps</span></span>
+                    <span class="brand-sub">मेमोआर म्यापस</span>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#editor" class="nav-link" data-i18n="nav_editor">Create Poster</a>
+                <a href="#inspiration" class="nav-link" data-i18n="nav_places">Popular Places</a>
+                <a href="#occasions" class="nav-link" data-i18n="nav_occasions">Occasions</a>
+                <a href="#mockup" class="nav-link" data-i18n="nav_mockup">Wall Visualizer</a>
+                <a href="#journal" class="nav-link" data-i18n="nav_journal">Journal</a>
+            </nav>
+
+            <div class="header-actions">
+                <!-- Language Toggle -->
+                <button class="lang-toggle-btn" id="langToggle">
+                    <span class="lang-opt active" id="langEn">EN</span>
+                    <span class="lang-divider">/</span>
+                    <span class="lang-opt" id="langNe">ने</span>
+                </button>
+
+                <!-- Cart Button -->
+                <button class="cart-btn" id="openCartBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="badge-dot"></span>
+                        <span data-i18n="hero_badge">Made with craft in Nepal 🇳🇵</span>
+                    </div>
+                    <h1 class="hero-title" data-i18n="hero_title">
+                        Your story, mapped.
+                    </h1>
+                    <p class="hero-subtitle" data-i18n="hero_sub">
+                        Turn the places and moments you love into custom museum-quality wall art. 
+                        Where you met, where you grew up, or the mountain you summited.
+                    </p>
+
+                    <div class="hero-cta-group">
+                        <a href="#editor" class="btn-primary" data-i18n="btn_design_yours">
+                            Design Yours Now →
+                        </a>
+                        <a href="#inspiration" class="btn-secondary" data-i18n="btn_explore">
+                            Explore Nepal Designs
+                        </a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-val">300 DPI</span>
+                            <span class="stat-lbl" data-i18n="stat_dpi">Museum Art Paper</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-val">24-48 hrs</span>
+                            <span class="stat-lbl" data-i18n="stat_delivery">Valley Delivery</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-val">BS & AD</span>
+                            <span class="stat-lbl" data-i18n="stat_calendar">Dual Calendar</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-preview">
+                    <div class="hero-frame-mockup">
+                        <div class="poster-matte">
+                            <canvas id="heroPosterCanvas" width="500" height="700"></canvas>
+                        </div>
+                        <div class="frame-reflection"></div>
+                    </div>
+                    <div class="floating-story-card">
+                        <span class="story-tag">Thamel, Kathmandu</span>
+                        <p class="story-quote">"Where our story began. Kartik 15, 2078."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Poster Editor Studio -->
+        <section class="editor-section" id="editor">
+            <div class="section-heading">
+                <span class="section-kicker" data-i18n="editor_kicker">LIVE DESIGN STUDIO</span>
+                <h2 class="section-title" data-i18n="editor_title">Craft Your Memoir in Real Time</h2>
+                <p class="section-sub" data-i18n="editor_sub">Pick any place in Nepal or the world, select your map style, and customize coordinates and dates.</p>
+            </div>
+
+            <div class="editor-layout">
+                <!-- Controls Panel -->
+                <div class="editor-controls">
+                    <!-- Product Mode Tabs -->
+                    <div class="control-group">
+                        <label class="control-label" data-i18n="lbl_product_type">Poster Type</label>
+                        <div class="segmented-control" id="productSegmented">
+                            <button class="segment-btn active" data-product="street_map" data-i18n="prod_street">StreetMap</button>
+                            <button class="segment-btn" data-product="star_map" data-i18n="prod_star">StarMap</button>
+                            <button class="segment-btn" data-product="trek_map" data-i18n="prod_trek">Trek Route</button>
+                        </div>
+                    </div>
+
+                    <!-- Place Search / Geocoding -->
+                    <div class="control-group" id="locationGroup">
+                        <label class="control-label" data-i18n="lbl_location">Location or Landmark</label>
+                        <div class="search-input-wrapper">
+                            <input type="text" id="inputLocationSearch" class="form-input" placeholder="e.g. Thamel, Pokhara Lakeside, Boudha..." value="Kathmandu, Nepal">
+                            <button class="input-action-btn" id="btnUseMyLocation" title="Use My Current Location">📍</button>
+                        </div>
+                        <div class="quick-locations">
+                            <button class="tag-pill" data-place="kathmandu">Kathmandu</button>
+                            <button class="tag-pill" data-place="pokhara">Pokhara</button>
+                            <button class="tag-place tag-pill" data-place="everest_ebc">Everest Base Camp</button>
+                            <button class="tag-pill" data-place="bhaktapur">Bhaktapur</button>
+                            <button class="tag-pill" data-place="lumbini">Lumbini</button>
+                            <button class="tag-pill" data-place="janakpur">Janakpur</button>
+                        </div>
+                    </div>
+
+                    <!-- Style Picker (10 Palettes) -->
+                    <div class="control-group">
+                        <label class="control-label" data-i18n="lbl_style">Map Style & Theme</label>
+                        <div class="style-grid" id="styleGrid">
+                            <button class="style-card active" data-style="minimal_light">
+                                <div class="style-swatch" style="background: #FDFBF7; border: 1px solid #D5CBBB;"></div>
+                                <span>Minimal Light</span>
+                            </button>
+                            <button class="style-card" data-style="midnight">
+                                <div class="style-swatch" style="background: #0D131A; border: 1px solid #1F2A44;"></div>
+                                <span>Midnight</span>
+                            </button>
+                            <button class="style-card" data-style="terracotta">
+                                <div class="style-swatch" style="background: #F7EFEA; border-top: 4px solid #B5482F;"></div>
+                                <span>Terracotta Brick</span>
+                            </button>
+                            <button class="style-card" data-style="himalayan">
+                                <div class="style-swatch" style="background: #EEF4F8; border-top: 4px solid #3B82F6;"></div>
+                                <span>Himalayan Peaks</span>
+                            </button>
+                            <button class="style-card" data-style="sepia">
+                                <div class="style-swatch" style="background: #EFE8DA; border: 1px solid #8D734E;"></div>
+                                <span>Vintage Sepia</span>
+                            </button>
+                            <button class="style-card" data-style="forest">
+                                <div class="style-swatch" style="background: #EBF2ED; border-top: 4px solid #3E6B5A;"></div>
+                                <span>Pine Forest</span>
+                            </button>
+                            <button class="style-card" data-style="mono_ink">
+                                <div class="style-swatch" style="background: #FFFFFF; border: 1px solid #000000;"></div>
+                                <span>Monochrome Ink</span>
+                            </button>
+                            <button class="style-card" data-style="blueprint">
+                                <div class="style-swatch" style="background: #153250; border: 1px solid #4AA3DF;"></div>
+                                <span>Architect Blueprint</span>
+                            </button>
+                            <button class="style-card" data-style="gold_on_black">
+                                <div class="style-swatch" style="background: #111111; border-top: 4px solid #D9A441;"></div>
+                                <span>Gold on Black</span>
+                            </button>
+                            <button class="style-card" data-style="pastel">
+                                <div class="style-swatch" style="background: #F5EEF0; border-top: 4px solid #C48E98;"></div>
+                                <span>Pastel Rose</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Shape Mask -->
+                    <div class="control-group">
+                        <label class="control-label" data-i18n="lbl_mask">Poster Shape Mask</label>
+                        <div class="segmented-control" id="maskSegmented">
+                            <button class="segment-btn active" data-mask="rectangle">Rectangle</button>
+                            <button class="segment-btn" data-mask="circle">Circle</button>
+                            <button class="segment-btn" data-mask="heart">Heart</button>
+                            <button class="segment-btn" data-mask="mountain">Himalaya</button>
+                        </div>
+                    </div>
+
+                    <!-- Text Customization -->
+                    <div class="control-group">
+                        <label class="control-label" data-i18n="lbl_texts">Custom Typography & Headings</label>
+                        <div class="input-stack">
+                            <input type="text" id="inputHeadline" class="form-input" placeholder="Headline (e.g. KATHMANDU)" value="KATHMANDU">
+                            <input type="text" id="inputSubtitle" class="form-input" placeholder="Subtitle (e.g. Where our story began)" value="Where our story began">
+                            
+                            <!-- Dual Calendar Date Row -->
+                            <div class="date-row">
+                                <input type="date" id="inputDateAd" class="form-input" value="2021-11-01">
+                                <div class="calendar-mode-toggle">
+                                    <button class="cal-btn active" data-cal="BS" id="btnCalBs">BS (बिक्रम संवत्)</button>
+                                    <button class="cal-btn" data-cal="AD" id="btnCalAd">AD</button>
+                                </div>
+                            </div>
+                            <input type="text" id="inputDateFormatted" class="form-input" readonly value="१५ कात्तिक २०७८">
+
+                            <input type="text" id="inputCoordinates" class="form-input" readonly value="27°43'02&quot; N / 85°19'26&quot; E">
+                            <textarea id="inputCustomNote" class="form-textarea" rows="2" placeholder="Optional gift message or personal note...">Dedicated to you, forever.</textarea>
+                        </div>
+                    </div>
+
+                    <!-- Size & Frame -->
+                    <div class="control-group">
+                        <label class="control-label" data-i18n="lbl_size_frame">Size & Framing Options</label>
+                        <div class="size-frame-grid">
+                            <select id="selectSize" class="form-select">
+                                <option value="a4">A4 (21×30 cm) — NPR 1,200</option>
+                                <option value="a3" selected>A3 (30×42 cm) — NPR 1,800</option>
+                                <option value="30x40">30×40 cm — NPR 2,200</option>
+                                <option value="50x70">50×70 cm (Hero Size) — NPR 3,400</option>
+                            </select>
+
+                            <select id="selectFrame" class="form-select">
+                                <option value="none">Print Only (In Kraft Tube)</option>
+                                <option value="oak_wood" selected>Oak Wood Frame (+ NPR 1,400)</option>
+                                <option value="matte_black">Matte Black Frame (+ NPR 1,200)</option>
+                                <option value="pure_white">Pure White Frame (+ NPR 1,200)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Price & Add to Cart -->
+                    <div class="editor-purchase-box">
+                        <div class="price-display">
+                            <span class="price-label" data-i18n="lbl_total_price">Total (VAT incl.):</span>
+                            <span class="price-amount" id="editorTotalPrice">NPR 3,200</span>
+                        </div>
+                        <button class="btn-primary full-width" id="btnAddToCart">
+                            <span data-i18n="btn_add_to_cart">Add to Cart & Order</span> →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Preview Stage -->
+                <div class="editor-stage">
+                    <div class="stage-toolbar">
+                        <div class="stage-badge">
+                            <span class="pulse-dot"></span>
+                            <span id="canvasDpiIndicator">300 DPI Guaranteed Vector Quality</span>
+                        </div>
+                        <div class="stage-actions">
+                            <button class="stage-btn" id="btnZoomIn" title="Zoom In">+</button>
+                            <button class="stage-btn" id="btnZoomOut" title="Zoom Out">-</button>
+                            <button class="stage-btn" id="btnResetView" title="Reset Frame">⟲</button>
+                            <button class="stage-btn" id="btnToggleMarker" title="Toggle Landmark Marker">❤️ Pin</button>
+                        </div>
+                    </div>
+
+                    <div class="poster-canvas-viewport" id="posterViewport">
+                        <div class="poster-frame-wrapper" id="posterFrameWrapper">
+                            <div class="poster-mat-border">
+                                <canvas id="editorCanvas" width="900" height="1260"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="canvas-help-text">
+                        <span>💡 Drag to pan map position · Scroll or pinch to zoom in/out</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wall Mockup Visualizer -->
+        <section class="mockup-section" id="mockup">
+            <div class="section-heading">
+                <span class="section-kicker" data-i18n="mockup_kicker">ROOM SIMULATOR</span>
+                <h2 class="section-title" data-i18n="mockup_title">See It On Your Wall Before Printing</h2>
+                <p class="section-sub" data-i18n="mockup_sub">Preview how your framed memoir poster looks in a warm, natural living space.</p>
+            </div>
+
+            <div class="mockup-stage-card">
+                <div class="mockup-room-environment" id="roomEnvironment">
+                    <!-- Wall & Furniture Background -->
+                    <div class="room-wall"></div>
+                    <div class="room-artwork" id="roomArtwork">
+                        <div class="room-frame frame-oak" id="roomFrame">
+                            <canvas id="mockupCanvas" width="300" height="420"></canvas>
+                        </div>
+                    </div>
+                    <div class="room-shelf">
+                        <div class="room-object plant">🌿</div>
+                        <div class="room-object book">📚</div>
+                        <div class="room-object lamp">🪔</div>
+                    </div>
+                </div>
+
+                <div class="mockup-controls-bar">
+                    <div class="frame-selector">
+                        <span class="ctrl-sublabel">Select Frame Material:</span>
+                        <div class="frame-pills">
+                            <button class="frame-pill active" data-frame="oak_wood">🪵 Natural Oak Wood</button>
+                            <button class="frame-pill" data-frame="matte_black">⬛ Matte Black</button>
+                            <button class="frame-pill" data-frame="pure_white">⬜ Gallery White</button>
+                        </div>
+                    </div>
+                    <a href="#editor" class="btn-secondary" data-i18n="btn_edit_details">Modify Poster Details</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Nepal Inspiration Gallery -->
+        <section class="inspiration-section" id="inspiration">
+            <div class="section-heading">
+                <span class="section-kicker" data-i18n="gallery_kicker">ICONIC NEPAL POSTERS</span>
+                <h2 class="section-title" data-i18n="gallery_title">Popular Designs from the Homeland</h2>
+                <p class="section-sub" data-i18n="gallery_sub">Start with one of our hand-crafted favorites and personalize it with your own date and message.</p>
+            </div>
+
+            <div class="inspiration-grid">
+                <div class="inspire-card" data-place="kathmandu" data-style="terracotta">
+                    <div class="inspire-img-wrap">
+                        <canvas class="inspire-thumb" id="thumbKtm" width="300" height="420"></canvas>
+                    </div>
+                    <div class="inspire-info">
+                        <h3>Kathmandu (काठमाडौँ)</h3>
+                        <p>Terracotta Newari brick palette with Durbar & Thamel streets.</p>
+                        <button class="btn-text">Customize this poster →</button>
+                    </div>
+                </div>
+
+                <div class="inspire-card" data-place="pokhara" data-style="minimal_light">
+                    <div class="inspire-img-wrap">
+                        <canvas class="inspire-thumb" id="thumbPkr" width="300" height="420"></canvas>
+                    </div>
+                    <div class="inspire-info">
+                        <h3>Pokhara (फेवाताल र पोखरा)</h3>
+                        <p>Phewa Lake and Annapurna reflection in Minimal Light.</p>
+                        <button class="btn-text">Customize this poster →</button>
+                    </div>
+                </div>
+
+                <div class="inspire-card" data-place="everest_ebc" data-style="himalayan">
+                    <div class="inspire-img-wrap">
+                        <canvas class="inspire-thumb" id="thumbEbc" width="300" height="420"></canvas>
+                    </div>
+                    <div class="inspire-info">
+                        <h3>Everest Base Camp (५,३६४ मि.)</h3>
+                        <p>Khumbu glacier trail with elevation markers in Himalayan Blue.</p>
+                        <button class="btn-text">Customize this poster →</button>
+                    </div>
+                </div>
+
+                <div class="inspire-card" data-place="lumbini" data-style="sepia">
+                    <div class="inspire-img-wrap">
+                        <canvas class="inspire-thumb" id="thumbLumbini" width="300" height="420"></canvas>
+                    </div>
+                    <div class="inspire-info">
+                        <h3>Lumbini (शान्तिदीप र मायादेवी)</h3>
+                        <p>The Sacred Garden birthplace in timeless Vintage Sepia.</p>
+                        <button class="btn-text">Customize this poster →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Occasions Showcase -->
+        <section class="occasions-section" id="occasions">
+            <div class="section-heading">
+                <span class="section-kicker" data-i18n="occasions_kicker">CELEBRATE THE MOMENTS</span>
+                <h2 class="section-title" data-i18n="occasions_title">Gifts That Mean Everything</h2>
+            </div>
+
+            <div class="occasions-grid">
+                <div class="occasion-box">
+                    <span class="occasion-icon">💍</span>
+                    <h3 data-i18n="occ_wedding">Wedding & Anniversary</h3>
+                    <p data-i18n="occ_wedding_sub">"Where we met" & "The day we said I do". The ultimate emotional keepsake.</p>
+                </div>
+                <div class="occasion-box">
+                    <span class="occasion-icon">👶</span>
+                    <h3 data-i18n="occ_birth">New Baby & Nursery</h3>
+                    <p data-i18n="occ_birth_sub">Child's name, Bikram Sambat birth date, weight, and birthplace stars.</p>
+                </div>
+                <div class="occasion-box">
+                    <span class="occasion-icon">🏔️</span>
+                    <h3 data-i18n="occ_trek">Trek Completion</h3>
+                    <p data-i18n="occ_trek_sub">EBC, Annapurna Circuit, Langtang. Complete with route and highest altitude.</p>
+                </div>
+                <div class="occasion-box">
+                    <span class="occasion-icon">🌏</span>
+                    <h3 data-i18n="occ_diaspora">Diaspora Hometown</h3>
+                    <p data-i18n="occ_diaspora_sub">Send a piece of home to parents in Nepal or carry your roots to the USA/UK/Australia.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Memoir Journal (SEO & Content) -->
+        <section class="journal-section" id="journal">
+            <div class="section-heading">
+                <span class="section-kicker">THE MEMOIR JOURNAL</span>
+                <h2 class="section-title">Stories, Decor Inspiration & Gifting</h2>
+            </div>
+
+            <div class="journal-grid">
+                <article class="journal-card">
+                    <span class="journal-date">12 October 2026</span>
+                    <h3>How to Style Map Posters in Modern Nepali Homes</h3>
+                    <p>Blending contemporary oak frames with traditional brass decor and Dhaka textile warmth in Kathmandu apartments.</p>
+                    <a href="#" class="read-more">Read article →</a>
+                </article>
+                <article class="journal-card">
+                    <span class="journal-date">28 September 2026</span>
+                    <h3>The Science of Star Maps: Calculating Nepal's Night Sky</h3>
+                    <p>How astronomy engines chart constellations visible from the Himalayas on your anniversary or birth date.</p>
+                    <a href="#" class="read-more">Read article →</a>
+                </article>
+                <article class="journal-card">
+                    <span class="journal-date">15 September 2026</span>
+                    <h3>Sending Warmth Home: The Diaspora Gift Guide</h3>
+                    <p>A step-by-step guide for Nepalis living abroad in the US, UK, Australia, and Gulf to surprise family with local delivery.</p>
+                    <a href="#" class="read-more">Read article →</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart & Nepal Checkout Drawer -->
+    <div class="cart-drawer-overlay" id="cartOverlay">
+        <div class="cart-drawer">
+            <div class="drawer-header">
+                <h3 data-i18n="cart_title">Your Memoir Cart</h3>
+                <button class="drawer-close-btn" id="closeCartBtn">✕</button>
+            </div>
+
+            <div class="drawer-body" id="cartItemsList">
+                <div class="empty-cart-state" id="emptyCartState">
+                    <p data-i18n="cart_empty">Your cart is empty. Design your first map poster!</p>
+                </div>
+            </div>
+
+            <div class="drawer-checkout-form" id="checkoutFormSection" style="display: none;">
+                <h4 data-i18n="checkout_heading">Delivery & Payment (Nepal)</h4>
+                
+                <div class="form-row">
+                    <input type="text" id="custName" class="form-input" placeholder="Full Name (नाम)" required>
+                    <input type="tel" id="custPhone" class="form-input" placeholder="Phone Number (मोबाइल)" required>
+                </div>
+
+                <div class="form-row">
+                    <select id="custProvince" class="form-select">
+                        <option value="3">Bagmati Province (बागमती प्रदेश)</option>
+                        <option value="4">Gandaki Province (गण्डकी प्रदेश)</option>
+                        <option value="1">Koshi Province (कोशी प्रदेश)</option>
+                        <option value="2">Madhesh Province (मधेश प्रदेश)</option>
+                        <option value="5">Lumbini Province (लुम्बिनी प्रदेश)</option>
+                        <option value="6">Karnali Province (कर्णाली प्रदेश)</option>
+                        <option value="7">Sudurpashchim Province (सुदूरपश्चिम)</option>
+                    </select>
+                    <input type="text" id="custCity" class="form-input" placeholder="City / Municipality (काठमाडौँ)" value="Kathmandu">
+                </div>
+
+                <div class="form-row">
+                    <input type="text" id="custTole" class="form-input" placeholder="Ward / Tole / Landmark (उदा. वडा ४, ठमेल)">
+                </div>
+
+                <div class="payment-method-group">
+                    <label class="control-label" data-i18n="lbl_pay_method">Payment Method</label>
+                    <div class="payment-options">
+                        <label class="payment-card">
+                            <input type="radio" name="payMethod" value="esewa" checked>
+                            <span class="pay-label esewa">eSewa Mobile Wallet</span>
+                        </label>
+                        <label class="payment-card">
+                            <input type="radio" name="payMethod" value="khalti">
+                            <span class="pay-label khalti">Khalti Digital Wallet</span>
+                        </label>
+                        <label class="payment-card">
+                            <input type="radio" name="payMethod" value="fonepay">
+                            <span class="pay-label fonepay">Fonepay QR</span>
+                        </label>
+                        <label class="payment-card">
+                            <input type="radio" name="payMethod" value="cod">
+                            <span class="pay-label cod">Cash on Delivery (COD)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="drawer-summary">
+                    <div class="summary-line">
+                        <span>Subtotal:</span>
+                        <span id="summarySubtotal">NPR 0</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Delivery (Kathmandu Valley):</span>
+                        <span id="summaryDelivery">NPR 150</span>
+                    </div>
+                    <div class="summary-line total">
+                        <span>Total (13% VAT Included):</span>
+                        <span id="summaryTotal">NPR 0</span>
+                    </div>
+                </div>
+
+                <button class="btn-primary full-width" id="btnPlaceOrder" data-i18n="btn_confirm_order">
+                    Confirm Order & Pay
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div class="modal-overlay" id="orderSuccessModal">
+        <div class="modal-card">
+            <div class="modal-icon">🎉</div>
+            <h2 data-i18n="modal_success_title">Order Placed Successfully!</h2>
+            <p id="orderSuccessSub">Your poster is being prepared for museum-grade printing in Kathmandu.</p>
+            <div class="order-id-box">
+                <span>Order Reference:</span>
+                <strong id="displayOrderId">MM-84920</strong>
+            </div>
+            <p class="modal-note">You will receive an SMS and WhatsApp confirmation with live tracking once dispatched.</p>
+            <button class="btn-primary full-width" id="btnCloseSuccessModal">Done & Back to Home</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col brand-col">
+                <div class="footer-brand">
+                    <span class="brand-name">Memoir <span class="brand-accent">Maps</span></span>
+                    <p class="footer-tagline">"Every place has a story. We put yours on the wall."</p>
+                </div>
+                <p class="footer-desc">
+                    Made with pride in Nepal. Museum-quality personalised wall art celebrating the places that shaped our lives.
+                </p>
+                <div class="footer-badges">
+                    <span class="footer-badge">🇳🇵 Made in Nepal</span>
+                    <span class="footer-badge">🌱 Eco-Matte Paper</span>
+                    <span class="footer-badge">🔒 256-Bit Secure Pay</span>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Products</h4>
+                <a href="#editor">StreetMap Posters</a>
+                <a href="#editor">StarMap Night Sky</a>
+                <a href="#editor">Trek Route Maps</a>
+                <a href="#editor">Janma Kundali & Birth Art</a>
+                <a href="#editor">Handcrafted Wood Frames</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Places</h4>
+                <a href="#editor" onclick="window.selectPlaceDirect('kathmandu')">Kathmandu Valley</a>
+                <a href="#editor" onclick="window.selectPlaceDirect('pokhara')">Pokhara & Phewa</a>
+                <a href="#editor" onclick="window.selectPlaceDirect('everest_ebc')">Everest Base Camp</a>
+                <a href="#editor" onclick="window.selectPlaceDirect('lumbini')">Lumbini Sacred Garden</a>
+                <a href="#editor" onclick="window.selectPlaceDirect('janakpur')">Janakpurdham</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Support & Legal</h4>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="terms.html#refund">Refund & Reprint Policy</a>
+                <a href="mailto:hello@memoirmaps.com">hello@memoirmaps.com</a>
+                <p class="osm-credit">Map data © OpenStreetMap contributors</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Memoir Maps. All rights reserved. #YourStoryMapped #MyMemoirMap</p>
+        </div>
+    </footer>
+
+    <!-- Core Scripts -->
+    <script src="core/nepal_places.json" type="application/json" id="nepalPlacesData"></script>
+    <script src="core/bikram_sambat.js"></script>
+    <script src="core/astronomy_sky.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

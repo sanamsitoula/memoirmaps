@@ -1,7 +1,5 @@
 package com.memoirmaps.app.engine
 
-import android.graphics.Color
-
 data class MapPalette(
     val id: String,
     val name: String,
@@ -18,52 +16,52 @@ object MapStyleEngine {
     val PALETTES = mapOf(
         "minimal_light" to MapPalette(
             "minimal_light", "Minimal Light",
-            Color.parseColor("#FDFBF7"), Color.parseColor("#DCE6EC"),
-            Color.parseColor("#E5DEC9"), Color.parseColor("#C9BA9B"),
-            Color.parseColor("#F3EDE2"), Color.parseColor("#1F2A44"),
-            Color.parseColor("#B5482F")
+            0xFFFDFBF7.toInt(), 0xFFDCE6EC.toInt(),
+            0xFFE5DEC9.toInt(), 0xFFC9BA9B.toInt(),
+            0xFFF3EDE2.toInt(), 0xFF1F2A44.toInt(),
+            0xFFB5482F.toInt()
         ),
         "midnight" to MapPalette(
             "midnight", "Midnight",
-            Color.parseColor("#0B1118"), Color.parseColor("#162536"),
-            Color.parseColor("#1F2F42"), Color.parseColor("#2F4663"),
-            Color.parseColor("#131C27"), Color.parseColor("#E2E8F0"),
-            Color.parseColor("#06B6D4")
+            0xFF0B1118.toInt(), 0xFF162536.toInt(),
+            0xFF1F2F42.toInt(), 0xFF2F4663.toInt(),
+            0xFF131C27.toInt(), 0xFFE2E8F0.toInt(),
+            0xFF06B6D4.toInt()
         ),
         "terracotta" to MapPalette(
             "terracotta", "Terracotta Brick",
-            Color.parseColor("#F8F2EC"), Color.parseColor("#D8E3E8"),
-            Color.parseColor("#EAD4C7"), Color.parseColor("#B5482F"),
-            Color.parseColor("#F2E2D6"), Color.parseColor("#1F2A44"),
-            Color.parseColor("#B5482F")
+            0xFFF8F2EC.toInt(), 0xFFD8E3E8.toInt(),
+            0xFFEAD4C7.toInt(), 0xFFB5482F.toInt(),
+            0xFFF2E2D6.toInt(), 0xFF1F2A44.toInt(),
+            0xFFB5482F.toInt()
         ),
         "himalayan" to MapPalette(
             "himalayan", "Himalayan Peaks",
-            Color.parseColor("#F0F5F9"), Color.parseColor("#C7DDEB"),
-            Color.parseColor("#D4E2ED"), Color.parseColor("#4A90E2"),
-            Color.parseColor("#E4EDF4"), Color.parseColor("#1F2A44"),
-            Color.parseColor("#2563EB")
+            0xFFF0F5F9.toInt(), 0xFFC7DDEB.toInt(),
+            0xFFD4E2ED.toInt(), 0xFF4A90E2.toInt(),
+            0xFFE4EDF4.toInt(), 0xFF1F2A44.toInt(),
+            0xFF2563EB.toInt()
         ),
         "sepia" to MapPalette(
             "sepia", "Vintage Sepia",
-            Color.parseColor("#EFE8DA"), Color.parseColor("#DDD0BD"),
-            Color.parseColor("#D8C9B0"), Color.parseColor("#9E825D"),
-            Color.parseColor("#E5D9C4"), Color.parseColor("#3E2F1C"),
-            Color.parseColor("#8B4513")
+            0xFFEFE8DA.toInt(), 0xFFDDD0BD.toInt(),
+            0xFFD8C9B0.toInt(), 0xFF9E825D.toInt(),
+            0xFFE5D9C4.toInt(), 0xFF3E2F1C.toInt(),
+            0xFF8B4513.toInt()
         ),
         "forest" to MapPalette(
             "forest", "Pine Forest",
-            Color.parseColor("#EDF2EE"), Color.parseColor("#D1E2D7"),
-            Color.parseColor("#D6E3D8"), Color.parseColor("#3E6B5A"),
-            Color.parseColor("#E2EBE4"), Color.parseColor("#1C332A"),
-            Color.parseColor("#3E6B5A")
+            0xFFEDF2EE.toInt(), 0xFFD1E2D7.toInt(),
+            0xFFD6E3D8.toInt(), 0xFF3E6B5A.toInt(),
+            0xFFE2EBE4.toInt(), 0xFF1C332A.toInt(),
+            0xFF3E6B5A.toInt()
         ),
         "gold_on_black" to MapPalette(
             "gold_on_black", "Gold on Black",
-            Color.parseColor("#121214"), Color.parseColor("#222226"),
-            Color.parseColor("#2E2A20"), Color.parseColor("#D9A441"),
-            Color.parseColor("#1A1A1E"), Color.parseColor("#F7F2E9"),
-            Color.parseColor("#D9A441")
+            0xFF121214.toInt(), 0xFF222226.toInt(),
+            0xFF2E2A20.toInt(), 0xFFD9A441.toInt(),
+            0xFF1A1A1E.toInt(), 0xFFF7F2E9.toInt(),
+            0xFFD9A441.toInt()
         )
     )
 

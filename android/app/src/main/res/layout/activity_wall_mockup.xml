@@ -2,20 +2,20 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#DFD5C6">
+    android:background="#DFD5C6"
+    android:orientation="vertical">
 
     <!-- Living Room Frame Viewport -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:padding="32dp">
+        android:padding="28dp">
 
         <com.memoirmaps.app.engine.PosterCanvasView
             android:id="@+id/mockupPosterCanvas"
-            android:layout_width="260dp"
-            android:layout_height="360dp"
+            android:layout_width="270dp"
+            android:layout_height="378dp"
             android:layout_gravity="center"
             android:elevation="16dp" />
     </FrameLayout>
@@ -25,16 +25,16 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/color_white"
-        android:padding="20dp"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="20dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Select Frame Material"
             android:textColor="@color/color_ink"
-            android:textStyle="bold"
-            android:textSize="14sp" />
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -46,30 +46,40 @@
                 android:id="@+id/btnFrameOak"
                 android:layout_width="0dp"
                 android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                android:text="🪵 Oak Wood"
                 android:backgroundTint="#9D7446"
-                android:textColor="@color/color_white"
-                android:layout_marginEnd="6dp" />
+                android:text="Oak Wood"
+                android:textColor="@color/color_white" />
 
             <Button
                 android:id="@+id/btnFrameBlack"
                 android:layout_width="0dp"
                 android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                android:text="⬛ Matte Black"
-                android:backgroundTint="#111"
-                android:textColor="@color/color_white"
-                android:layout_marginEnd="6dp" />
+                android:backgroundTint="#18181B"
+                android:text="Matte Black"
+                android:textColor="@color/color_white" />
 
             <Button
                 android:id="@+id/btnFrameWhite"
                 android:layout_width="0dp"
                 android:layout_height="44dp"
                 android:layout_weight="1"
-                android:text="⬜ Pure White"
                 android:backgroundTint="#FAF8F5"
+                android:text="Pure White"
                 android:textColor="@color/color_ink" />
         </LinearLayout>
+
+        <Button
+            android:id="@+id/btnOrderFromMockup"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/color_ink"
+            android:text="@string/btn_add_to_cart"
+            android:textColor="@color/color_paper"
+            android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>

@@ -1,22 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.memoirmaps.app">
-
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
         android:name=".MemoirApplication"
         android:allowBackup="true"
-        android:icon="@drawable/ic_pin_book_logo"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:roundIcon="@drawable/ic_pin_book_logo"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.MemoirMaps.Cupertino">
 
-        <!-- Main Home Activity -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -27,35 +20,38 @@
             </intent-filter>
         </activity>
 
-        <!-- StreetMap Editor Activity -->
         <activity
             android:name=".ui.StreetMapEditorActivity"
             android:exported="false"
-            android:screenOrientation="portrait" />
+            android:windowSoftInputMode="adjustResize" />
 
-        <!-- StarMap Editor Activity -->
         <activity
             android:name=".ui.StarMapEditorActivity"
             android:exported="false"
-            android:screenOrientation="portrait" />
+            android:windowSoftInputMode="adjustResize" />
 
-        <!-- Wall Mockup Visualizer Activity -->
         <activity
             android:name=".ui.WallMockupActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
+            android:exported="false" />
 
-        <!-- Nepal Administrative Checkout Activity -->
         <activity
             android:name=".ui.CheckoutActivity"
             android:exported="false"
-            android:screenOrientation="portrait" />
+            android:windowSoftInputMode="adjustResize" />
 
-        <!-- Order Success & Tracking Activity -->
         <activity
             android:name=".ui.OrderSuccessActivity"
+            android:exported="false" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
             android:exported="false"
-            android:screenOrientation="portrait" />
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
     </application>
 </manifest>

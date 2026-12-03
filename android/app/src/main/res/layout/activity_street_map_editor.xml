@@ -2,16 +2,16 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/color_paper">
+    android:background="@color/color_paper"
+    android:orientation="vertical">
 
     <!-- Top Canvas Viewport -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1.2"
+        android:layout_weight="1.15"
         android:background="#EDE7DB"
-        android:padding="16dp">
+        android:padding="14dp">
 
         <com.memoirmaps.app.engine.PosterCanvasView
             android:id="@+id/editorCanvasView"
@@ -44,15 +44,18 @@
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp">
+                android:layout_marginTop="6dp"
+                android:scrollbars="none">
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
-                    <Button android:id="@+id/btnPlaceKtm" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Kathmandu" android:backgroundTint="@color/color_white" android:textColor="@color/color_ink" android:layout_marginEnd="6dp" />
-                    <Button android:id="@+id/btnPlacePkr" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Pokhara" android:backgroundTint="@color/color_white" android:textColor="@color/color_ink" android:layout_marginEnd="6dp" />
-                    <Button android:id="@+id/btnPlaceEbc" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Everest EBC" android:backgroundTint="@color/color_white" android:textColor="@color/color_ink" android:layout_marginEnd="6dp" />
-                    <Button android:id="@+id/btnPlaceLumbini" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Lumbini" android:backgroundTint="@color/color_white" android:textColor="@color/color_ink" />
+                    <Button android:id="@+id/btnPlaceKtm" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_white" android:text="Kathmandu" android:textColor="@color/color_ink" />
+                    <Button android:id="@+id/btnPlacePkr" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_white" android:text="Pokhara" android:textColor="@color/color_ink" />
+                    <Button android:id="@+id/btnPlaceEbc" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_white" android:text="Everest EBC" android:textColor="@color/color_ink" />
+                    <Button android:id="@+id/btnPlaceLumbini" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_white" android:text="Lumbini" android:textColor="@color/color_ink" />
+                    <Button android:id="@+id/btnPlaceBhaktapur" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_white" android:text="Bhaktapur" android:textColor="@color/color_ink" />
+                    <Button android:id="@+id/btnPlaceJanakpur" android:layout_width="wrap_content" android:layout_height="38dp" android:backgroundTint="@color/color_white" android:text="Janakpur" android:textColor="@color/color_ink" />
                 </LinearLayout>
             </HorizontalScrollView>
 
@@ -60,7 +63,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="12dp"
                 android:text="@string/lbl_style"
                 android:textColor="@color/color_ink"
                 android:textSize="12sp"
@@ -69,15 +72,19 @@
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp">
+                android:layout_marginTop="6dp"
+                android:scrollbars="none">
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
-                    <Button android:id="@+id/btnStyleMinimal" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Minimal Light" android:backgroundTint="@color/color_white" android:textColor="@color/color_ink" android:layout_marginEnd="6dp" />
-                    <Button android:id="@+id/btnStyleTerracotta" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Terracotta" android:backgroundTint="@color/color_clay" android:textColor="@color/color_white" android:layout_marginEnd="6dp" />
-                    <Button android:id="@+id/btnStyleHimalayan" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Himalayan" android:backgroundTint="#3B82F6" android:textColor="@color/color_white" android:layout_marginEnd="6dp" />
-                    <Button android:id="@+id/btnStyleMidnight" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Midnight" android:backgroundTint="#0B1118" android:textColor="@color/color_white" />
+                    <Button android:id="@+id/btnStyleMinimal" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_white" android:text="Minimal Light" android:textColor="@color/color_ink" />
+                    <Button android:id="@+id/btnStyleTerracotta" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_clay" android:text="Terracotta" android:textColor="@color/color_white" />
+                    <Button android:id="@+id/btnStyleHimalayan" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="#3B82F6" android:text="Himalayan" android:textColor="@color/color_white" />
+                    <Button android:id="@+id/btnStyleMidnight" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="#0B1118" android:text="Midnight" android:textColor="@color/color_white" />
+                    <Button android:id="@+id/btnStyleSepia" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="#9E825D" android:text="Sepia" android:textColor="@color/color_white" />
+                    <Button android:id="@+id/btnStyleForest" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_pine" android:text="Forest" android:textColor="@color/color_white" />
+                    <Button android:id="@+id/btnStyleGoldBlack" android:layout_width="wrap_content" android:layout_height="38dp" android:backgroundTint="#121214" android:text="Gold/Black" android:textColor="@color/color_gold" />
                 </LinearLayout>
             </HorizontalScrollView>
 
@@ -85,7 +92,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="12dp"
                 android:text="@string/lbl_mask"
                 android:textColor="@color/color_ink"
                 android:textSize="12sp"
@@ -96,9 +103,30 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:orientation="horizontal">
-                <Button android:id="@+id/btnMaskRect" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="Rectangle" android:backgroundTint="@color/color_white" android:textColor="@color/color_ink" android:layout_marginEnd="4dp" />
-                <Button android:id="@+id/btnMaskCircle" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="Circle" android:backgroundTint="@color/color_white" android:textColor="@color/color_ink" android:layout_marginEnd="4dp" />
-                <Button android:id="@+id/btnMaskHeart" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="Heart" android:backgroundTint="@color/color_white" android:textColor="@color/color_ink" />
+                <Button android:id="@+id/btnMaskRect" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:backgroundTint="@color/color_white" android:text="Rectangle" android:textColor="@color/color_ink" />
+                <Button android:id="@+id/btnMaskCircle" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:backgroundTint="@color/color_white" android:text="Circle" android:textColor="@color/color_ink" />
+                <Button android:id="@+id/btnMaskHeart" android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1" android:backgroundTint="@color/color_white" android:text="Heart" android:textColor="@color/color_ink" />
+            </LinearLayout>
+
+            <!-- Print Size & Calendar -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/lbl_size_frame"
+                android:textColor="@color/color_ink"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+                <Button android:id="@+id/btnSizeA4" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:backgroundTint="@color/color_white" android:text="A4" android:textColor="@color/color_ink" />
+                <Button android:id="@+id/btnSizeA3" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:backgroundTint="@color/color_white" android:text="A3" android:textColor="@color/color_ink" />
+                <Button android:id="@+id/btnSize50x70" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:backgroundTint="@color/color_white" android:text="50x70" android:textColor="@color/color_ink" />
+                <Button android:id="@+id/btnToggleCalendar" android:layout_width="wrap_content" android:layout_height="38dp" android:backgroundTint="@color/color_mist" android:text="Calendar: BS" android:textColor="@color/color_ink" />
             </LinearLayout>
 
             <!-- Text Customization -->
@@ -106,27 +134,29 @@
                 android:id="@+id/editHeadline"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:hint="@string/lbl_headline"
-                android:textColor="@color/color_ink"
+                android:layout_marginTop="12dp"
                 android:background="@color/color_white"
-                android:padding="10dp" />
+                android:hint="@string/lbl_headline"
+                android:inputType="textCapCharacters"
+                android:padding="10dp"
+                android:textColor="@color/color_ink" />
 
             <EditText
                 android:id="@+id/editSubtitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:hint="@string/lbl_subtitle"
-                android:textColor="@color/color_ink"
                 android:background="@color/color_white"
-                android:padding="10dp" />
+                android:hint="@string/lbl_subtitle"
+                android:inputType="textCapSentences"
+                android:padding="10dp"
+                android:textColor="@color/color_ink" />
 
-            <!-- Purchase & Mockup Bottom Strip -->
+            <!-- Purchase, Share & Mockup Bottom Strip -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="16dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
                 <TextView
@@ -135,25 +165,34 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="NPR 3,200"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
+                    android:textColor="@color/color_ink"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnSharePoster"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:backgroundTint="@color/color_mist"
+                    android:text="Export"
                     android:textColor="@color/color_ink" />
 
                 <Button
                     android:id="@+id/btnViewOnWall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/btn_preview_wall"
+                    android:layout_marginEnd="6dp"
                     android:backgroundTint="@color/color_white"
-                    android:textColor="@color/color_ink"
-                    android:layout_marginEnd="8dp" />
+                    android:text="Wall"
+                    android:textColor="@color/color_ink" />
 
                 <Button
                     android:id="@+id/btnProceedCheckout"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/btn_add_to_cart"
                     android:backgroundTint="@color/color_ink"
+                    android:text="Order"
                     android:textColor="@color/color_paper" />
             </LinearLayout>
 

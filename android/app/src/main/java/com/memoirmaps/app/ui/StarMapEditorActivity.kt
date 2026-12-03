@@ -1,12 +1,17 @@
 package com.memoirmaps.app.ui
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import com.memoirmaps.app.R
 
 class StarMapEditorActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Reuses core PosterCanvasView engine in star mode
+        startActivity(
+            Intent(this, StreetMapEditorActivity::class.java).apply {
+                putExtra("PRODUCT_TYPE", "star_map")
+            }
+        )
+        finish()
     }
 }

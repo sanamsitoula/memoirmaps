@@ -1,11 +1,15 @@
 # Android / Gradle
 .gradle/
 build/
+app/build/
 local.properties
+key.properties
 *.apk
 *.aab
 *.keystore
 *.jks
+play-service-account.json
+*-service-account*.json
 .idea/
 *.iml
 captures/

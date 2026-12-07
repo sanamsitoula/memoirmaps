@@ -6,19 +6,43 @@
     android:orientation="vertical">
 
     <!-- Top Canvas Viewport -->
-    <FrameLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1.15"
         android:background="#EDE7DB"
-        android:padding="14dp">
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="12dp">
 
-        <com.memoirmaps.app.engine.PosterCanvasView
-            android:id="@+id/editorCanvasView"
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="center" />
-    </FrameLayout>
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <com.memoirmaps.app.engine.PosterCanvasView
+                android:id="@+id/editorCanvasView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:elevation="8dp" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvEditorPosterSpec"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="#E2D9C8"
+            android:paddingStart="12dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="4dp"
+            android:text="A3 (29.7 × 42 cm) · Oak Wood"
+            android:textColor="@color/color_ink"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
     <!-- Bottom Controls ScrollView -->
     <ScrollView
@@ -50,12 +74,12 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
-                    <Button android:id="@+id/btnPlaceKtm" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_white" android:text="Kathmandu" android:textColor="@color/color_ink" />
-                    <Button android:id="@+id/btnPlacePkr" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_white" android:text="Pokhara" android:textColor="@color/color_ink" />
-                    <Button android:id="@+id/btnPlaceEbc" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_white" android:text="Everest EBC" android:textColor="@color/color_ink" />
-                    <Button android:id="@+id/btnPlaceLumbini" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_white" android:text="Lumbini" android:textColor="@color/color_ink" />
-                    <Button android:id="@+id/btnPlaceBhaktapur" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_white" android:text="Bhaktapur" android:textColor="@color/color_ink" />
-                    <Button android:id="@+id/btnPlaceJanakpur" android:layout_width="wrap_content" android:layout_height="38dp" android:backgroundTint="@color/color_white" android:text="Janakpur" android:textColor="@color/color_ink" />
+                    <Button android:id="@+id/btnPlaceKtm" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="38dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_white" android:text="Kathmandu" android:textColor="@color/color_ink" />
+                    <Button android:id="@+id/btnPlacePkr" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="38dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_white" android:text="Pokhara" android:textColor="@color/color_ink" />
+                    <Button android:id="@+id/btnPlaceEbc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="38dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_white" android:text="Everest EBC" android:textColor="@color/color_ink" />
+                    <Button android:id="@+id/btnPlaceLumbini" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="38dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_white" android:text="Lumbini" android:textColor="@color/color_ink" />
+                    <Button android:id="@+id/btnPlaceBhaktapur" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="38dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_white" android:text="Bhaktapur" android:textColor="@color/color_ink" />
+                    <Button android:id="@+id/btnPlaceJanakpur" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="38dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:backgroundTint="@color/color_white" android:text="Janakpur" android:textColor="@color/color_ink" />
                 </LinearLayout>
             </HorizontalScrollView>
 
@@ -78,13 +102,13 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
-                    <Button android:id="@+id/btnStyleMinimal" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_white" android:text="Minimal Light" android:textColor="@color/color_ink" />
-                    <Button android:id="@+id/btnStyleTerracotta" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_clay" android:text="Terracotta" android:textColor="@color/color_white" />
-                    <Button android:id="@+id/btnStyleHimalayan" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="#3B82F6" android:text="Himalayan" android:textColor="@color/color_white" />
-                    <Button android:id="@+id/btnStyleMidnight" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="#0B1118" android:text="Midnight" android:textColor="@color/color_white" />
-                    <Button android:id="@+id/btnStyleSepia" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="#9E825D" android:text="Sepia" android:textColor="@color/color_white" />
-                    <Button android:id="@+id/btnStyleForest" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_pine" android:text="Forest" android:textColor="@color/color_white" />
-                    <Button android:id="@+id/btnStyleGoldBlack" android:layout_width="wrap_content" android:layout_height="38dp" android:backgroundTint="#121214" android:text="Gold/Black" android:textColor="@color/color_gold" />
+                    <Button android:id="@+id/btnStyleMinimal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="38dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_white" android:text="Minimal Light" android:textColor="@color/color_ink" />
+                    <Button android:id="@+id/btnStyleTerracotta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="38dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_clay" android:text="Terracotta" android:textColor="@color/color_white" />
+                    <Button android:id="@+id/btnStyleHimalayan" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="38dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_marginEnd="6dp" android:backgroundTint="#3B82F6" android:text="Himalayan" android:textColor="@color/color_white" />
+                    <Button android:id="@+id/btnStyleMidnight" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="38dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_marginEnd="6dp" android:backgroundTint="#0B1118" android:text="Midnight" android:textColor="@color/color_white" />
+                    <Button android:id="@+id/btnStyleSepia" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="38dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_marginEnd="6dp" android:backgroundTint="#9E825D" android:text="Sepia" android:textColor="@color/color_white" />
+                    <Button android:id="@+id/btnStyleForest" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="38dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_pine" android:text="Forest" android:textColor="@color/color_white" />
+                    <Button android:id="@+id/btnStyleGoldBlack" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="38dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:backgroundTint="#121214" android:text="Gold/Black" android:textColor="@color/color_gold" />
                 </LinearLayout>
             </HorizontalScrollView>
 
@@ -103,17 +127,17 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:orientation="horizontal">
-                <Button android:id="@+id/btnMaskRect" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:backgroundTint="@color/color_white" android:text="Rectangle" android:textColor="@color/color_ink" />
-                <Button android:id="@+id/btnMaskCircle" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:backgroundTint="@color/color_white" android:text="Circle" android:textColor="@color/color_ink" />
-                <Button android:id="@+id/btnMaskHeart" android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1" android:backgroundTint="@color/color_white" android:text="Heart" android:textColor="@color/color_ink" />
+                <Button android:id="@+id/btnMaskRect" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="38dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_marginEnd="6dp" android:layout_weight="1" android:backgroundTint="@color/color_white" android:text="Rectangle" android:textColor="@color/color_ink" />
+                <Button android:id="@+id/btnMaskCircle" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="38dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_marginEnd="6dp" android:layout_weight="1" android:backgroundTint="@color/color_white" android:text="Circle" android:textColor="@color/color_ink" />
+                <Button android:id="@+id/btnMaskHeart" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="38dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_weight="1" android:backgroundTint="@color/color_white" android:text="Heart" android:textColor="@color/color_ink" />
             </LinearLayout>
 
-            <!-- Print Size & Calendar -->
+            <!-- Print Size -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="@string/lbl_size_frame"
+                android:text="@string/lbl_size"
                 android:textColor="@color/color_ink"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -123,10 +147,70 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:orientation="horizontal">
-                <Button android:id="@+id/btnSizeA4" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:backgroundTint="@color/color_white" android:text="A4" android:textColor="@color/color_ink" />
-                <Button android:id="@+id/btnSizeA3" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:backgroundTint="@color/color_white" android:text="A3" android:textColor="@color/color_ink" />
-                <Button android:id="@+id/btnSize50x70" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:backgroundTint="@color/color_white" android:text="50x70" android:textColor="@color/color_ink" />
-                <Button android:id="@+id/btnToggleCalendar" android:layout_width="wrap_content" android:layout_height="38dp" android:backgroundTint="@color/color_mist" android:text="Calendar: BS" android:textColor="@color/color_ink" />
+                <Button android:id="@+id/btnSizeA4" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="40dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_marginEnd="6dp" android:layout_weight="1" android:backgroundTint="@color/color_white" android:text="A4" android:textColor="@color/color_ink" />
+                <Button android:id="@+id/btnSizeA3" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="40dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_marginEnd="6dp" android:layout_weight="1" android:backgroundTint="@color/color_white" android:text="A3" android:textColor="@color/color_ink" />
+                <Button android:id="@+id/btnSize30x40" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="40dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_marginEnd="6dp" android:layout_weight="1" android:backgroundTint="@color/color_white" android:text="30×40" android:textColor="@color/color_ink" />
+                <Button android:id="@+id/btnSize50x70" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="40dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_weight="1" android:backgroundTint="@color/color_white" android:text="50×70" android:textColor="@color/color_ink" />
+            </LinearLayout>
+
+            <!-- Frame Material -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/lbl_frame"
+                android:textColor="@color/color_ink"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:scrollbars="none">
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button android:id="@+id/btnFrameNone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="40dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_marginEnd="6dp" android:backgroundTint="@color/color_white" android:text="@string/frame_none" android:textColor="@color/color_ink" />
+                    <Button android:id="@+id/btnFrameOak" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="40dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_marginEnd="6dp" android:backgroundTint="#9D7446" android:text="@string/frame_oak" android:textColor="@color/color_white" />
+                    <Button android:id="@+id/btnFrameBlack" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="40dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:layout_marginEnd="6dp" android:backgroundTint="#18181B" android:text="@string/frame_black" android:textColor="@color/color_white" />
+                    <Button android:id="@+id/btnFrameWhite" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="40dp" android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="1" android:textSize="12sp" android:backgroundTint="#FAF8F5" android:text="@string/frame_white" android:textColor="@color/color_ink" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- Date & Calendar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/lbl_calendar_date"
+                    android:textColor="@color/color_ink"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+                <Button
+                    android:id="@+id/btnToggleCalendar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="38dp"
+                    android:minWidth="0dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:maxLines="1"
+                    android:textSize="12sp"
+                    android:backgroundTint="@color/color_mist"
+                    android:text="Calendar: BS"
+                    android:textColor="@color/color_ink" />
             </LinearLayout>
 
             <!-- Text Customization -->
@@ -134,7 +218,7 @@
                 android:id="@+id/editHeadline"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="10dp"
                 android:background="@color/color_white"
                 android:hint="@string/lbl_headline"
                 android:inputType="textCapCharacters"
@@ -166,13 +250,23 @@
                     android:layout_weight="1"
                     android:text="NPR 3,200"
                     android:textColor="@color/color_ink"
-                    android:textSize="18sp"
+                    android:textSize="17sp"
                     android:textStyle="bold" />
 
                 <Button
                     android:id="@+id/btnSharePoster"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:minHeight="42dp"
+                    android:minWidth="0dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    android:maxLines="1"
+                    android:textSize="13sp"
                     android:layout_marginEnd="6dp"
                     android:backgroundTint="@color/color_mist"
                     android:text="Export"
@@ -182,6 +276,16 @@
                     android:id="@+id/btnViewOnWall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:minHeight="42dp"
+                    android:minWidth="0dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    android:maxLines="1"
+                    android:textSize="13sp"
                     android:layout_marginEnd="6dp"
                     android:backgroundTint="@color/color_white"
                     android:text="Wall"
@@ -191,6 +295,16 @@
                     android:id="@+id/btnProceedCheckout"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:minHeight="42dp"
+                    android:minWidth="0dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    android:maxLines="1"
+                    android:textSize="13sp"
                     android:backgroundTint="@color/color_ink"
                     android:text="Order"
                     android:textColor="@color/color_paper" />

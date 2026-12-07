@@ -37,4 +37,46 @@ data class PosterConfig(
         }
         return basePrice + framePrice
     }
+
+    fun sizeLabel(): String = when (sizeId) {
+        "a4" -> "A4"
+        "a3" -> "A3"
+        "30x40" -> "30×40 cm"
+        "50x70" -> "50×70 cm"
+        else -> "A3"
+    }
+
+    fun sizeDimensionsCm(): String = when (sizeId) {
+        "a4" -> "21 × 29.7 cm"
+        "a3" -> "29.7 × 42 cm"
+        "30x40" -> "30 × 40 cm"
+        "50x70" -> "50 × 70 cm"
+        else -> "29.7 × 42 cm"
+    }
+
+    fun aspectRatio(): Float = when (sizeId) {
+        "a4" -> 21.0f / 29.7f
+        "a3" -> 29.7f / 42.0f
+        "30x40" -> 30.0f / 40.0f
+        "50x70" -> 50.0f / 70.0f
+        else -> 29.7f / 42.0f
+    }
+
+    fun previewScaleFactor(): Float = when (sizeId) {
+        "a4" -> 0.74f
+        "a3" -> 0.84f
+        "30x40" -> 0.91f
+        "50x70" -> 1.00f
+        else -> 0.84f
+    }
+
+    fun frameLabel(): String = when (frameId) {
+        "none" -> "Print Only"
+        "oak_wood" -> "Oak Wood"
+        "matte_black" -> "Matte Black"
+        "pure_white" -> "Pure White"
+        else -> "Oak Wood"
+    }
+
+    fun summaryLine(): String = "${sizeLabel()} (${sizeDimensionsCm()}) · ${frameLabel()}"
 }

@@ -28,14 +28,23 @@ class PosterCanvasView @JvmOverloads constructor(
     var config: PosterConfig = PosterConfig()
         set(value) {
             field = value
+            requestLayout()
             invalidate()
         }
 
     var showFrame: Boolean = false
         set(value) {
             field = value
+            requestLayout()
             invalidate()
         }
+
+    var isInteractive: Boolean = true
+
+    fun refreshDisplay() {
+        requestLayout()
+        invalidate()
+    }
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -57,7 +66,7 @@ class PosterCanvasView @JvmOverloads constructor(
     )
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
-        if (showFrame) return false
+        if (!isInteractive) return false
         scaleDetector.onTouchEvent(event)
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
@@ -83,13 +92,47 @@ class PosterCanvasView @JvmOverloads constructor(
         return true
     }
 
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val widthMode = MeasureSpec.getMode(widthMeasureSpec)
+        val heightMode = MeasureSpec.getMode(heightMeasureSpec)
+        val specW = MeasureSpec.getSize(widthMeasureSpec)
+        val specH = MeasureSpec.getSize(heightMeasureSpec)
+
+        val fallbackW = (280f * resources.displayMetrics.density).toInt()
+        val fallbackH = (396f * resources.displayMetrics.density).toInt()
+
+        val availW = if (widthMode == MeasureSpec.UNSPECIFIED || specW <= 0) fallbackW else specW
+        val availH = if (heightMode == MeasureSpec.UNSPECIFIED || specH <= 0) fallbackH else specH
+
+        val ratio = config.aspectRatio()
+        val scale = config.previewScaleFactor()
+
+        val maxW: Float
+        val maxH: Float
+        if (availW.toFloat() / availH.toFloat() > ratio) {
+            maxH = availH.toFloat()
+            maxW = maxH * ratio
+        } else {
+            maxW = availW.toFloat()
+            maxH = maxW / ratio
+        }
+
+        val targetW = (maxW * scale).toInt().coerceAtLeast(1)
+        val targetH = (maxH * scale).toInt().coerceAtLeast(1)
+
+        val measuredW = if (widthMode == MeasureSpec.EXACTLY) specW else targetW.coerceAtMost(availW)
+        val measuredH = if (heightMode == MeasureSpec.EXACTLY) specH else targetH.coerceAtMost(availH)
+        setMeasuredDimension(measuredW, measuredH)
+    }
+
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         if (width <= 0 || height <= 0) return
         drawPosterToCanvas(canvas, width.toFloat(), height.toFloat())
     }
 
-    fun exportBitmap(widthPx: Int = 1200, heightPx: Int = 1680): Bitmap {
+    fun exportBitmap(widthPx: Int = 1200): Bitmap {
+        val heightPx = (widthPx / config.aspectRatio()).toInt().coerceAtLeast(1)
         val bmp = Bitmap.createBitmap(widthPx, heightPx, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bmp)
         val prevFrame = showFrame
@@ -107,16 +150,22 @@ class PosterCanvasView @JvmOverloads constructor(
         var contentW = totalW
         var contentH = totalH
 
-        if (showFrame) {
-            val frameWidth = min(totalW, totalH) * 0.055f
-            val matPad = min(totalW, totalH) * 0.035f
-            val frameColor = when (config.frameId) {
-                "matte_black" -> Color.parseColor("#18181B")
-                "pure_white" -> Color.parseColor("#FAF8F5")
-                else -> Color.parseColor("#9D7446")
+        val renderFramedBorder = showFrame && config.frameId != "none"
+        if (renderFramedBorder) {
+            val frameWidth = min(totalW, totalH) * 0.058f
+            val matPad = min(totalW, totalH) * 0.036f
+            val (frameColor, outerEdgeColor) = when (config.frameId) {
+                "matte_black" -> Color.parseColor("#18181B") to Color.parseColor("#3F3F46")
+                "pure_white" -> Color.parseColor("#FAF8F5") to Color.parseColor("#CFC8BC")
+                else -> Color.parseColor("#9D7446") to Color.parseColor("#7C5932")
             }
             // Outer frame
             canvas.drawColor(frameColor)
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 2.5f
+            paint.color = outerEdgeColor
+            canvas.drawRect(1.25f, 1.25f, totalW - 1.25f, totalH - 1.25f, paint)
+
             // Inner mat
             paint.style = Paint.Style.FILL
             paint.color = Color.parseColor("#F5F2EB")
@@ -213,6 +262,13 @@ class PosterCanvasView @JvmOverloads constructor(
         canvas.drawText(config.coordinates, contentW / 2f, divY + contentH * 0.070f, textPaint)
 
         canvas.restore()
+
+        if (showFrame && config.frameId == "none") {
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 2.5f
+            paint.color = Color.parseColor("#CFC8BC")
+            canvas.drawRect(1.25f, 1.25f, totalW - 1.25f, totalH - 1.25f, paint)
+        }
     }
 
     private fun buildMaskPath(out: Path, shapeMask: String, x: Float, y: Float, w: Float, h: Float) {

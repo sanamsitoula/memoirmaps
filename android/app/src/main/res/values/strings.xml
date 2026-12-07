@@ -21,6 +21,12 @@
     <string name="lbl_calendar_date">Date &amp; Calendar</string>
     <string name="lbl_coordinates">Coordinates</string>
     <string name="lbl_size_frame">Size &amp; Frame</string>
+    <string name="lbl_size">Print Size</string>
+    <string name="lbl_frame">Frame Material</string>
+    <string name="frame_none">Print Only</string>
+    <string name="frame_oak">Oak Wood</string>
+    <string name="frame_black">Matte Black</string>
+    <string name="frame_white">Pure White</string>
     <string name="btn_preview_wall">Preview on Wall</string>
     <string name="btn_add_to_cart">Add to Cart</string>
     

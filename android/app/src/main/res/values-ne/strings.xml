@@ -21,6 +21,12 @@
     <string name="lbl_calendar_date">मिति (बिक्रम संवत् / AD)</string>
     <string name="lbl_coordinates">अक्षांश र देशान्तर</string>
     <string name="lbl_size_frame">साइज र फ्रेम</string>
+    <string name="lbl_size">पोस्टर साइज</string>
+    <string name="lbl_frame">फ्रेम छनोट</string>
+    <string name="frame_none">प्रिन्ट मात्र</string>
+    <string name="frame_oak">ओक काठ</string>
+    <string name="frame_black">म्याट कालो</string>
+    <string name="frame_white">सेतो फ्रेम</string>
     <string name="btn_preview_wall">भित्तामा हेर्नुहोस्</string>
     <string name="btn_add_to_cart">अर्डर थप्नुहोस्</string>
     

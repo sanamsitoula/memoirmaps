@@ -26,8 +26,10 @@ class StreetMapEditorActivity : AppCompatActivity() {
     private lateinit var inputHeadline: EditText
     private lateinit var inputSubtitle: EditText
     private lateinit var tvPrice: TextView
+    private lateinit var tvPosterSpec: TextView
     private lateinit var dbHelper: MemoirDatabaseHelper
     private var config = PosterConfig()
+    private var activePlaceId = "kathmandu"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,6 +54,7 @@ class StreetMapEditorActivity : AppCompatActivity() {
             }
             "trek_map" -> {
                 val ebc = NepalLocations.findPlace("everest_ebc")
+                activePlaceId = "everest_ebc"
                 config.styleId = "himalayan"
                 config.locationName = ebc.nameEn
                 config.headline = ebc.nameEn.uppercase()
@@ -64,7 +67,10 @@ class StreetMapEditorActivity : AppCompatActivity() {
         inputHeadline = findViewById(R.id.editHeadline)
         inputSubtitle = findViewById(R.id.editSubtitle)
         tvPrice = findViewById(R.id.tvTotalPrice)
+        tvPosterSpec = findViewById(R.id.tvEditorPosterSpec)
 
+        posterView.showFrame = true
+        posterView.isInteractive = true
         inputHeadline.setText(config.headline)
         inputSubtitle.setText(config.subtitle)
         posterView.config = config
@@ -81,8 +87,8 @@ class StreetMapEditorActivity : AppCompatActivity() {
         setupLocationButtons()
         setupStyleButtons()
         setupShapeButtons()
-        setupSizeAndCalendarButtons()
-        updatePrice()
+        setupSizeFrameAndCalendarButtons()
+        refreshSelectionUi()
 
         findViewById<Button>(R.id.btnSharePoster)?.setOnClickListener {
             sharePosterPng()
@@ -90,33 +96,15 @@ class StreetMapEditorActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.btnViewOnWall).setOnClickListener {
             val intent = Intent(this, WallMockupActivity::class.java)
-            putConfigExtras(intent)
+            PosterIntentExtras.writeToIntent(config, intent)
             startActivity(intent)
         }
 
         findViewById<Button>(R.id.btnProceedCheckout).setOnClickListener {
             dbHelper.saveDesign(config)
             val intent = Intent(this, CheckoutActivity::class.java)
-            putConfigExtras(intent)
+            PosterIntentExtras.writeToIntent(config, intent)
             startActivity(intent)
-        }
-    }
-
-    private fun putConfigExtras(intent: Intent) {
-        intent.apply {
-            putExtra("PRODUCT_TYPE", config.productType)
-            putExtra("STYLE", config.styleId)
-            putExtra("SHAPE_MASK", config.shapeMask)
-            putExtra("HEADLINE", config.headline)
-            putExtra("SUBTITLE", config.subtitle)
-            putExtra("LOCATION_NAME", config.locationName)
-            putExtra("COORDINATES", config.coordinates)
-            putExtra("DATE_BS", config.dateBs)
-            putExtra("DATE_AD", config.dateAd)
-            putExtra("CALENDAR_MODE", config.calendarMode)
-            putExtra("SIZE_ID", config.sizeId)
-            putExtra("FRAME_ID", config.frameId)
-            putExtra("PRICE", config.calculatePriceNpr())
         }
     }
 
@@ -144,15 +132,21 @@ class StreetMapEditorActivity : AppCompatActivity() {
     }
 
     private fun setupLocationButtons() {
-        findViewById<Button>(R.id.btnPlaceKtm)?.setOnClickListener { setPlace("kathmandu") }
-        findViewById<Button>(R.id.btnPlacePkr)?.setOnClickListener { setPlace("pokhara") }
-        findViewById<Button>(R.id.btnPlaceEbc)?.setOnClickListener { setPlace("everest_ebc") }
-        findViewById<Button>(R.id.btnPlaceLumbini)?.setOnClickListener { setPlace("lumbini") }
-        findViewById<Button>(R.id.btnPlaceBhaktapur)?.setOnClickListener { setPlace("bhaktapur") }
-        findViewById<Button>(R.id.btnPlaceJanakpur)?.setOnClickListener { setPlace("janakpur") }
+        val placeButtons = mapOf(
+            "kathmandu" to findViewById<Button>(R.id.btnPlaceKtm),
+            "pokhara" to findViewById<Button>(R.id.btnPlacePkr),
+            "everest_ebc" to findViewById<Button>(R.id.btnPlaceEbc),
+            "lumbini" to findViewById<Button>(R.id.btnPlaceLumbini),
+            "bhaktapur" to findViewById<Button>(R.id.btnPlaceBhaktapur),
+            "janakpur" to findViewById<Button>(R.id.btnPlaceJanakpur)
+        )
+        placeButtons.forEach { (id, btn) ->
+            btn?.setOnClickListener { setPlace(id) }
+        }
     }
 
     private fun setPlace(id: String) {
+        activePlaceId = id
         val place = NepalLocations.findPlace(id)
         config.locationName = place.nameEn
         config.headline = place.nameEn.uppercase()
@@ -160,29 +154,72 @@ class StreetMapEditorActivity : AppCompatActivity() {
         config.coordinates = place.coords
         inputHeadline.setText(config.headline)
         inputSubtitle.setText(config.subtitle)
-        posterView.config = config
+        posterView.refreshDisplay()
+        refreshSelectionUi()
     }
 
     private fun setupStyleButtons() {
-        findViewById<Button>(R.id.btnStyleMinimal)?.setOnClickListener { config.styleId = "minimal_light"; posterView.invalidate() }
-        findViewById<Button>(R.id.btnStyleTerracotta)?.setOnClickListener { config.styleId = "terracotta"; posterView.invalidate() }
-        findViewById<Button>(R.id.btnStyleHimalayan)?.setOnClickListener { config.styleId = "himalayan"; posterView.invalidate() }
-        findViewById<Button>(R.id.btnStyleMidnight)?.setOnClickListener { config.styleId = "midnight"; posterView.invalidate() }
-        findViewById<Button>(R.id.btnStyleSepia)?.setOnClickListener { config.styleId = "sepia"; posterView.invalidate() }
-        findViewById<Button>(R.id.btnStyleForest)?.setOnClickListener { config.styleId = "forest"; posterView.invalidate() }
-        findViewById<Button>(R.id.btnStyleGoldBlack)?.setOnClickListener { config.styleId = "gold_on_black"; posterView.invalidate() }
+        val styleButtons = mapOf(
+            "minimal_light" to findViewById<Button>(R.id.btnStyleMinimal),
+            "terracotta" to findViewById<Button>(R.id.btnStyleTerracotta),
+            "himalayan" to findViewById<Button>(R.id.btnStyleHimalayan),
+            "midnight" to findViewById<Button>(R.id.btnStyleMidnight),
+            "sepia" to findViewById<Button>(R.id.btnStyleSepia),
+            "forest" to findViewById<Button>(R.id.btnStyleForest),
+            "gold_on_black" to findViewById<Button>(R.id.btnStyleGoldBlack)
+        )
+        styleButtons.forEach { (id, btn) ->
+            btn?.setOnClickListener {
+                config.styleId = id
+                posterView.invalidate()
+                refreshSelectionUi()
+            }
+        }
     }
 
     private fun setupShapeButtons() {
-        findViewById<Button>(R.id.btnMaskRect)?.setOnClickListener { config.shapeMask = "rectangle"; posterView.invalidate() }
-        findViewById<Button>(R.id.btnMaskCircle)?.setOnClickListener { config.shapeMask = "circle"; posterView.invalidate() }
-        findViewById<Button>(R.id.btnMaskHeart)?.setOnClickListener { config.shapeMask = "heart"; posterView.invalidate() }
+        val maskButtons = mapOf(
+            "rectangle" to findViewById<Button>(R.id.btnMaskRect),
+            "circle" to findViewById<Button>(R.id.btnMaskCircle),
+            "heart" to findViewById<Button>(R.id.btnMaskHeart)
+        )
+        maskButtons.forEach { (id, btn) ->
+            btn?.setOnClickListener {
+                config.shapeMask = id
+                posterView.invalidate()
+                refreshSelectionUi()
+            }
+        }
     }
 
-    private fun setupSizeAndCalendarButtons() {
-        findViewById<Button>(R.id.btnSizeA4)?.setOnClickListener { config.sizeId = "a4"; updatePrice() }
-        findViewById<Button>(R.id.btnSizeA3)?.setOnClickListener { config.sizeId = "a3"; updatePrice() }
-        findViewById<Button>(R.id.btnSize50x70)?.setOnClickListener { config.sizeId = "50x70"; updatePrice() }
+    private fun setupSizeFrameAndCalendarButtons() {
+        val sizeButtons = mapOf(
+            "a4" to findViewById<Button>(R.id.btnSizeA4),
+            "a3" to findViewById<Button>(R.id.btnSizeA3),
+            "30x40" to findViewById<Button>(R.id.btnSize30x40),
+            "50x70" to findViewById<Button>(R.id.btnSize50x70)
+        )
+        sizeButtons.forEach { (id, btn) ->
+            btn?.setOnClickListener {
+                config.sizeId = id
+                posterView.refreshDisplay()
+                refreshSelectionUi()
+            }
+        }
+
+        val frameButtons = mapOf(
+            "none" to findViewById<Button>(R.id.btnFrameNone),
+            "oak_wood" to findViewById<Button>(R.id.btnFrameOak),
+            "matte_black" to findViewById<Button>(R.id.btnFrameBlack),
+            "pure_white" to findViewById<Button>(R.id.btnFrameWhite)
+        )
+        frameButtons.forEach { (id, btn) ->
+            btn?.setOnClickListener {
+                config.frameId = id
+                posterView.refreshDisplay()
+                refreshSelectionUi()
+            }
+        }
 
         val btnCal = findViewById<Button>(R.id.btnToggleCalendar)
         btnCal?.setOnClickListener {
@@ -192,8 +229,70 @@ class StreetMapEditorActivity : AppCompatActivity() {
         }
     }
 
-    private fun updatePrice() {
+    private fun refreshSelectionUi() {
         val price = config.calculatePriceNpr()
         tvPrice.text = "NPR ${String.format("%,d", price)}"
+        tvPosterSpec.text = config.summaryLine()
+
+        PosterSelectionUi.styleChipGroup(
+            mapOf(
+                "kathmandu" to findViewById(R.id.btnPlaceKtm),
+                "pokhara" to findViewById(R.id.btnPlacePkr),
+                "everest_ebc" to findViewById(R.id.btnPlaceEbc),
+                "lumbini" to findViewById(R.id.btnPlaceLumbini),
+                "bhaktapur" to findViewById(R.id.btnPlaceBhaktapur),
+                "janakpur" to findViewById(R.id.btnPlaceJanakpur)
+            ),
+            activePlaceId,
+            this
+        )
+
+        PosterSelectionUi.styleSwatchGroup(
+            mapOf(
+                "minimal_light" to findViewById(R.id.btnStyleMinimal),
+                "terracotta" to findViewById(R.id.btnStyleTerracotta),
+                "himalayan" to findViewById(R.id.btnStyleHimalayan),
+                "midnight" to findViewById(R.id.btnStyleMidnight),
+                "sepia" to findViewById(R.id.btnStyleSepia),
+                "forest" to findViewById(R.id.btnStyleForest),
+                "gold_on_black" to findViewById(R.id.btnStyleGoldBlack)
+            ),
+            config.styleId,
+            setOf("terracotta", "himalayan", "midnight", "sepia", "forest", "gold_on_black"),
+            this
+        )
+
+        PosterSelectionUi.styleChipGroup(
+            mapOf(
+                "rectangle" to findViewById(R.id.btnMaskRect),
+                "circle" to findViewById(R.id.btnMaskCircle),
+                "heart" to findViewById(R.id.btnMaskHeart)
+            ),
+            config.shapeMask,
+            this
+        )
+
+        PosterSelectionUi.styleChipGroup(
+            mapOf(
+                "a4" to findViewById(R.id.btnSizeA4),
+                "a3" to findViewById(R.id.btnSizeA3),
+                "30x40" to findViewById(R.id.btnSize30x40),
+                "50x70" to findViewById(R.id.btnSize50x70)
+            ),
+            config.sizeId,
+            this
+        )
+
+        PosterSelectionUi.styleSwatchGroup(
+            mapOf(
+                "none" to findViewById(R.id.btnFrameNone),
+                "oak_wood" to findViewById(R.id.btnFrameOak),
+                "matte_black" to findViewById(R.id.btnFrameBlack),
+                "pure_white" to findViewById(R.id.btnFrameWhite)
+            ),
+            config.frameId,
+            setOf("oak_wood", "matte_black"),
+            this
+        )
     }
 }

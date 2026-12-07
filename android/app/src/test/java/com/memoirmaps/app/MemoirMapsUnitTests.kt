@@ -24,6 +24,25 @@ class MemoirMapsUnitTests {
     }
 
     @Test
+    fun posterConfig_sizeAndFrameMetadata_updatesAspectScaleAndLabels() {
+        val a4 = PosterConfig(sizeId = "a4", frameId = "none")
+        val a3 = PosterConfig(sizeId = "a3", frameId = "oak_wood")
+        val medium = PosterConfig(sizeId = "30x40", frameId = "matte_black")
+        val hero = PosterConfig(sizeId = "50x70", frameId = "pure_white")
+
+        assertEquals(0.75f, medium.aspectRatio(), 0.001f)
+        assertEquals(50f / 70f, hero.aspectRatio(), 0.001f)
+        assertTrue(a4.previewScaleFactor() < a3.previewScaleFactor())
+        assertTrue(a3.previewScaleFactor() < medium.previewScaleFactor())
+        assertTrue(medium.previewScaleFactor() < hero.previewScaleFactor())
+
+        assertEquals("A4 (21 × 29.7 cm) · Print Only", a4.summaryLine())
+        assertEquals("A3 (29.7 × 42 cm) · Oak Wood", a3.summaryLine())
+        assertEquals("30×40 cm (30 × 40 cm) · Matte Black", medium.summaryLine())
+        assertEquals("50×70 cm (50 × 70 cm) · Pure White", hero.summaryLine())
+    }
+
+    @Test
     fun bikramSambat_formatsDevanagariAndEnglishCorrectly() {
         assertEquals("१५ कात्तिक २०७८", BikramSambat.formatBs(2078, 7, 15, inDevanagari = true))
         assertEquals("15 Kartik 2078", BikramSambat.formatBs(2078, 7, 15, inDevanagari = false))

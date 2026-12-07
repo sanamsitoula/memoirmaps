@@ -11,6 +11,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.memoirmaps.app.R
 import com.memoirmaps.app.data.MemoirDatabaseHelper
+import com.memoirmaps.app.engine.MapStyleEngine
 
 class CheckoutActivity : AppCompatActivity() {
 
@@ -29,7 +30,19 @@ class CheckoutActivity : AppCompatActivity() {
 
         dbHelper = MemoirDatabaseHelper(this)
 
-        val price = intent.getIntExtra("PRICE", 3200)
+        val config = PosterIntentExtras.fromIntent(intent)
+        val price = if (intent.hasExtra("PRICE")) {
+            intent.getIntExtra("PRICE", config.calculatePriceNpr())
+        } else {
+            config.calculatePriceNpr()
+        }
+
+        val styleName = MapStyleEngine.getPalette(config.styleId).name
+        findViewById<TextView>(R.id.tvOrderItemTitle)?.text =
+            config.headline.ifBlank { config.locationName }
+        findViewById<TextView>(R.id.tvOrderItemMeta)?.text =
+            "${config.summaryLine()} · $styleName"
+
         val tvSubtotal = findViewById<TextView>(R.id.tvSubtotal)
         val tvTotal = findViewById<TextView>(R.id.tvTotal)
         tvSubtotal.text = "NPR ${String.format("%,d", price)}"
